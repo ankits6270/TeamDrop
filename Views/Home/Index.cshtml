@@ -1,0 +1,50 @@
+@model int
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+        <symbol id="drop" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="m3 16 23-12a2 2 0 0 1 3 2l-6 23-8-9 8-11-11 9z" /></symbol>
+        <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0" /><circle cx="12" cy="20" r="1" /></symbol>
+        <symbol id="computer" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8m-4-4v4" /></symbol>
+        <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5" /></symbol>
+        <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z" /></symbol>
+        <symbol id="files" viewBox="0 0 24 24"><path d="M5 5v15h12M9 2h8l4 4v10H9zM17 2v5h4" /></symbol>
+        <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 6-5 9-8 11-3-2-8-5-8-11V5zM8 12l3 3 5-6" /></symbol>
+    </defs>
+</svg>
+<main id="app" data-hub="@Url.Content("~/transfer")" data-limit="@Model">
+    <header>
+        <div class="wrap mast">
+            <a href="@Url.Content("~/")" class="brand"><span class="brandmark"><svg><use href="#drop" /></svg></span>TeamDrop</a>
+            <div class="header-tools"><span id="network"><i></i><span id="networkText">Local network</span></span><button id="identity" hidden></button><button id="theme" class="square" aria-label="Toggle dark mode"><svg><use href="#moon" /></svg></button></div>
+        </div>
+    </header>
+    <div class="wrap content">
+        <section class="hero">
+            <div class="hero-copy">
+                <div class="overline"><span class="line"></span> LOCAL WORKSPACE</div><h1>Share files nearby.</h1>
+                <p>Send files directly to teammates on your network.</p>
+                <form id="join"><label for="name">Your display name</label><div class="entry"><input id="name" maxlength="48" placeholder="Enter your name" required autocomplete="nickname"><button class="primary" id="joinButton">Join workspace</button></div></form>
+                <div id="joined" hidden><svg><use href="#shield" /></svg> Encrypted peer-to-peer transfers</div>
+            </div>
+            <div class="art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orbit-node n1"><svg><use href="#computer" /></svg></div><div class="orbit-node n2"><svg><use href="#files" /></svg></div><div class="plane"><svg><use href="#drop" /></svg></div></div>
+        </section>
+        <p id="notice" role="status" hidden></p>
+        <div class="columns">
+            <section class="panel">
+                <div class="panel-head"><div class="title-icon"><svg><use href="#wifi" /></svg></div><h2>Nearby devices</h2><span class="count" id="peerCount">0 online</span></div>
+                <p class="hint">Select a device or drop files onto its card.</p>
+                <div id="peers"></div><div id="emptyPeers" class="empty radar-area"><div class="radar"><span><svg><use href="#computer" /></svg></span></div><h3>Waiting for other team members to connect.</h3><p>Open TeamDrop on another device on this network.</p></div>
+            </section>
+            <section class="panel">
+                <div class="panel-head"><div class="title-icon violet"><svg><use href="#pulse" /></svg></div><h2>Transfer activity</h2></div>
+                <div class="tabs" aria-label="Transfer activity"><button id="activeTab" aria-pressed="true">Active <span id="activeCount">0</span></button><button id="historyTab" aria-pressed="false">History</button></div>
+                <div id="activity"></div>
+            </section>
+        </div>
+        <footer><svg><use href="#shield" /></svg> Files travel directly between devices.</footer>
+    </div>
+    <input hidden id="picker" type="file" multiple>
+    <dialog id="incoming"><div class="overline">INCOMING TRANSFER</div><h2 id="incomingTitle"></h2><ul id="manifest"></ul><p id="total"></p><div class="actions"><button id="reject">Reject</button><button class="primary" id="accept">Accept</button></div></dialog>
+</main>
